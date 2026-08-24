@@ -15,24 +15,30 @@ health on multiplayer servers.
    without it, edit `config/smarthealthindicator.json` directly.
 5. Drop the mod jar from [Releases](../../../releases) into your `mods/` folder.
 
-## Master on/off - Display enabled + toggle key
+## Presets - the world overlay's on/off switch and filter
 
-**Display enabled** (default: on) is a manual master switch for the whole
-mod's output - world overlay and crosshair line both. Toggle it with the
-**G** key (default) or flip it directly in the config screen; either way
-it's saved, so it persists across restarts. Pressing the key shows an
-"ON"/"OFF" message above the hotbar. The hold-to-peek key (see below) still
-works even while this is off - it's meant as a quick "check anyway"
-override independent of the master switch.
+There's no single master toggle any more - instead there are two
+independent presets, **Preset 1** and **Preset 2**, each bundling a
+**mode** (OFF/DAMAGED_ONLY/ALL) and its own **horizontal radius** /
+**vertical radius** (blocks, float, checked independently of each other).
+Only one preset can be active at a time; with neither active, the world
+overlay is fully off (the crosshair line and hold-to-peek key are both
+unaffected by this - see their own sections below).
 
-## Passive world overlay
+Two dedicated keys switch between them: **G** (default) toggles Preset 1,
+**B** (default) toggles Preset 2. Pressing a preset's own key while it's
+already active turns the overlay off entirely; pressing the *other*
+preset's key switches straight over - the same convention Smart Auto
+Mine's two mining-mode keys use. Either key shows a "Preset 1"/"Preset
+2"/"OFF" message above the hotbar. The active preset is saved and
+persists across restarts, and can also be set directly via **Active
+preset** in the config screen (General tab has the keys' shared settings;
+Presets tab has the two profiles themselves).
 
-Floating health text drawn near nearby entities, filtered by **Passive
-display mode**:
-
-- **OFF**: no floating health text at all (the peek key still works).
-- **DAMAGED_ONLY**: only entities that are not at full health.
-- **ALL**: every living entity in range.
+Defaults: **Preset 1** = damaged-only within 8 blocks (both radii), meant
+as a quick "what's hurt nearby" check; **Preset 2** = every living entity
+within 12 blocks (both radii), a wider always-show view. Both the mode and
+either radius on either preset are fully editable in the config screen.
 
 **Show above head** / **Show at feet** (independent toggles, above head is
 on by default) pick where the text is drawn relative to the entity. With
@@ -48,10 +54,6 @@ but the feet anchor is clear).
 **Show entity name** (default: off): draws the entity's name on its own
 line above the health text, for whichever anchor(s) are active. One toggle
 for both.
-
-**Horizontal radius** / **Vertical radius** (blocks, float): how far from
-you an entity can be and still show. Checked independently of each other -
-an entity has to be within both to appear.
 
 **Health decimal places** (0-2, default 1): health is a float, e.g.
 "12.3 / 20.0" at 1 decimal place.
@@ -117,17 +119,18 @@ setting.
 
 ## Hold-to-peek key
 
-Default **H**. While held, temporarily overrides the passive filter,
-governed by **Peek key behavior**:
+Default **H**. While held, temporarily overrides the active preset's
+filter (and works even with no preset active), governed by **Peek key
+behavior**:
 
 - **SHOW_ALL** (default): always shows every living entity while held,
-  ignoring the configured Passive display mode entirely.
+  ignoring the active preset's mode entirely.
 - **DAMAGED_ONLY**: always shows only damaged entities while held,
-  ignoring the configured mode.
-- **USE_CONFIGURED_MODE**: uses Passive display mode as-is while held (so
-  a configured DAMAGED_ONLY stays DAMAGED_ONLY instead of being upgraded to
-  ALL), falling back to ALL only if the configured mode is OFF - so the
-  peek key always shows something.
+  ignoring the active preset's mode.
+- **USE_CONFIGURED_MODE**: uses the active preset's mode as-is while held
+  (so a preset set to DAMAGED_ONLY stays DAMAGED_ONLY instead of being
+  upgraded to ALL), falling back to ALL only if no preset is active - so
+  the peek key always shows something.
 
 ## Crosshair line
 
@@ -135,7 +138,8 @@ governed by **Peek key behavior**:
 hearts, per the setting above) of whatever living entity you're currently
 aiming at, within your actual interaction reach - not the overlay's
 radius. Drawn as two lines near the crosshair: name above, health below.
-Gated by the master **Display enabled** switch, same as the world overlay.
+Entirely independent of the presets - it shows regardless of which preset
+(if any) is currently active.
 
 ## Entity filtering
 
@@ -186,8 +190,8 @@ screen at once.
 
 ## Troubleshooting
 
-- **Nothing shows up at all.** Check **Display enabled** is on (or hold the
-  peek key), and that **Passive display mode** isn't set to OFF while also
+- **Nothing shows up at all.** Check that a preset is active (or hold the
+  peek key), and that the active preset's mode isn't set to OFF while also
   not peeking.
 - **An entity shows through a wall I didn't expect.** Check **Show through
   transparent blocks** - it only ever applies to your current crosshair

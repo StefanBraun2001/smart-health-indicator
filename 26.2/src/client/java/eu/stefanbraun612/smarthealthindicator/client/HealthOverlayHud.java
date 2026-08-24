@@ -97,16 +97,16 @@ public class HealthOverlayHud implements HudElement {
 		SmartHealthIndicatorConfig config = SmartHealthIndicatorClient.config();
 		Font font = client.font;
 		float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
-		boolean displayEnabled = config.displayEnabled;
+		boolean presetActive = config.activePreset != SmartHealthIndicatorConfig.ActivePreset.NONE;
 
-		// The master toggle suppresses everything except the world overlay while actively
-		// peeking - peeking is meant to work as a quick "check anyway" override even with
-		// the display turned off.
-		if (displayEnabled || SmartHealthIndicatorClient.isPeeking()) {
+		// With no preset active, the world overlay is fully off except while actively
+		// peeking - peeking is meant to work as a quick "check anyway" override regardless
+		// of preset state. The crosshair line is unaffected by presets entirely.
+		if (presetActive || SmartHealthIndicatorClient.isPeeking()) {
 			renderWorldOverlay(graphics, font, client, player, level, config, partialTick);
 		}
 
-		if (displayEnabled && config.showCrosshairLine) {
+		if (config.showCrosshairLine) {
 			renderCrosshairLine(graphics, font, client, player, config);
 		}
 	}
@@ -123,7 +123,9 @@ public class HealthOverlayHud implements HudElement {
 
 		Vec3 playerPos = player.getPosition(partialTick);
 		Vec3 eyePos = player.getEyePosition(partialTick);
-		double horizontalLimitSq = (double) config.horizontalRadius * config.horizontalRadius;
+		float horizontalRadius = activeHorizontalRadius(config);
+		float verticalRadius = activeVerticalRadius(config);
+		double horizontalLimitSq = (double) horizontalRadius * horizontalRadius;
 		// Seeing through transparent blocks (see hasLineOfSight) is scoped to only the
 		// entity currently under your crosshair, matching Health Indicators' "see through
 		// walls" behavior - it's a targeted peek at what you're aiming at, not a general
@@ -142,7 +144,7 @@ public class HealthOverlayHud implements HudElement {
 			double dx = entityPos.x - playerPos.x;
 			double dy = entityPos.y - playerPos.y;
 			double dz = entityPos.z - playerPos.z;
-			if (dx * dx + dz * dz > horizontalLimitSq || Math.abs(dy) > config.verticalRadius) {
+			if (dx * dx + dz * dz > horizontalLimitSq || Math.abs(dy) > verticalRadius) {
 				continue;
 			}
 
@@ -331,18 +333,42 @@ public class HealthOverlayHud implements HudElement {
 		return living;
 	}
 
+	/** The active preset's configured mode, or OFF if no preset is currently active. */
+	private static SmartHealthIndicatorConfig.PassiveDisplayMode activePresetMode(SmartHealthIndicatorConfig config) {
+		return switch (config.activePreset) {
+			case NONE -> SmartHealthIndicatorConfig.PassiveDisplayMode.OFF;
+			case PRESET_1 -> config.preset1Mode;
+			case PRESET_2 -> config.preset2Mode;
+		};
+	}
+
+	// While peeking with no preset active, there's no "active" radius to fall back on -
+	// Preset 1's is used as a reasonable default so peeking still shows something sensible.
+	private static float activeHorizontalRadius(SmartHealthIndicatorConfig config) {
+		return config.activePreset == SmartHealthIndicatorConfig.ActivePreset.PRESET_2
+				? config.preset2HorizontalRadius
+				: config.preset1HorizontalRadius;
+	}
+
+	private static float activeVerticalRadius(SmartHealthIndicatorConfig config) {
+		return config.activePreset == SmartHealthIndicatorConfig.ActivePreset.PRESET_2
+				? config.preset2VerticalRadius
+				: config.preset1VerticalRadius;
+	}
+
 	private SmartHealthIndicatorConfig.PassiveDisplayMode effectiveMode(SmartHealthIndicatorConfig config) {
+		SmartHealthIndicatorConfig.PassiveDisplayMode configuredMode = activePresetMode(config);
 		if (!SmartHealthIndicatorClient.isPeeking()) {
-			return config.passiveDisplayMode;
+			return configuredMode;
 		}
 		return switch (config.peekKeyBehavior) {
 			case SHOW_ALL -> SmartHealthIndicatorConfig.PassiveDisplayMode.ALL;
 			case DAMAGED_ONLY -> SmartHealthIndicatorConfig.PassiveDisplayMode.DAMAGED_ONLY;
-			// USE_CONFIGURED_MODE: respect the configured filter while peeking, but OFF
-			// alone would make the peek key a no-op, so fall back to ALL only in that case.
-			case USE_CONFIGURED_MODE -> config.passiveDisplayMode == SmartHealthIndicatorConfig.PassiveDisplayMode.OFF
+			// USE_CONFIGURED_MODE: respect the active preset's mode while peeking, but no
+			// preset active (OFF) would make the peek key a no-op, so fall back to ALL then.
+			case USE_CONFIGURED_MODE -> configuredMode == SmartHealthIndicatorConfig.PassiveDisplayMode.OFF
 					? SmartHealthIndicatorConfig.PassiveDisplayMode.ALL
-					: config.passiveDisplayMode;
+					: configuredMode;
 		};
 	}
 

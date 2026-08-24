@@ -6,7 +6,7 @@ maintained, non-freezing replacement after older health-indicator mods on
 Modrinth either stopped getting updated or started showing stale/wrong
 health on multiplayer servers.
 
-Current build: **A0.1.2** (alpha, in-game tested), **MC 26.2 only**. Grab a
+Current build: **A0.1.3** (alpha, in-game tested), **MC 26.2 only**. Grab a
 built jar from the [Releases](../../releases) page, or build from source
 with `./gradlew build` inside `26.2/`. See [docs/GUIDE.md](docs/GUIDE.md) for
 a full walkthrough of every setting.
@@ -22,14 +22,22 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
 
 ## Features
 
+- **Two presets**, each its own "filter + range" profile with a dedicated
+  toggle key (default **G** for Preset 1, **B** for Preset 2) - only one
+  can be active at a time. Pressing a preset's own key while it's active
+  turns the whole world overlay off; pressing the other preset's key
+  switches straight over. Shows an "ON"/"OFF"/"Preset N" message above the
+  hotbar when pressed, same feedback style as Smart Auto Mine/Attack. The
+  active preset is saved and persists across restarts. Defaults: Preset 1 =
+  damaged-only within 8 blocks, Preset 2 = every entity within 12 blocks -
+  both the mode and the horizontal/vertical radius (blocks, float, checked
+  independently) are fully configurable per preset. The hold-to-peek key,
+  its own behavior setting, and the crosshair line are all unaffected by
+  which preset (if any) is active.
 - **World overlay**: floating health above an entity's head and/or at its
   feet - either or both, independently toggleable. Shown as text
   ("12.3 / 20.0", full float precision, configurable decimal places) or,
   optionally, as a row of vanilla heart icons instead.
-  - Filter: off, only entities below full health, or every living entity
-    in range.
-  - Separate horizontal and vertical radius (blocks, float), checked
-    independently.
   - **Prioritize head over feet**: with both anchors on, shows only the
     head text when it has a clear line of sight, falling back to feet only
     when the head position itself is blocked (e.g. a 2-block-high space) -
@@ -55,15 +63,10 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
     entity is currently under your crosshair - a targeted peek, not a
     radius-wide x-ray.
 - **Hold-to-peek key** (default **H**): while held, temporarily shows
-  every entity in range regardless of the configured filter. Configurable
-  behavior: force "show all", force "damaged only", or just respect your
-  configured filter (falling back to "show all" only if that filter is
-  set to off).
-- **Display toggle key** (default **G**): master on/off switch for the
-  whole mod's output (world overlay + crosshair line). Shows an
-  "ON"/"OFF" message above the hotbar when pressed. The setting lives in
-  the config (editable there directly too) and persists across restarts.
-  The hold-to-peek key still works even while the display is off.
+  every entity in range regardless of the active preset. Configurable
+  behavior: force "show all", force "damaged only", or just respect the
+  active preset's mode (falling back to "show all" only if no preset is
+  active). Works even with no preset active.
 - **Crosshair line**: name and health (float precision, or hearts) of
   whatever living entity you're currently aiming at, shown as two lines
   near the crosshair, gated by your actual interaction reach.
@@ -79,8 +82,8 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
   ticks, and is cleared on disconnect/rejoin, so a stalled or laggy server
   connection can never leave stale numbers stuck on screen. Entity
   presence/range is always checked live regardless of this setting.
-- Cloth Config screen + Mod Menu entry, split into tabs (General, Overlay,
-  Jockeys, Filtering) with settings that only matter in a specific
+- Cloth Config screen + Mod Menu entry, split into tabs (General, Presets,
+  Overlay, Jockeys, Filtering) with settings that only matter in a specific
   configuration (e.g. the full-health checkmark, the cache duration) hidden
   until the setting they depend on is actually turned on.
 

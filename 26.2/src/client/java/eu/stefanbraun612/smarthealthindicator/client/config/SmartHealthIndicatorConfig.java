@@ -11,14 +11,6 @@ public class SmartHealthIndicatorConfig implements ConfigData {
 
 	// --- General ---
 
-	// Manual master on/off switch for the whole mod's output (world overlay + crosshair
-	// line), toggled by the display keybind or editable here directly - either way it's
-	// saved, so it persists across restarts. The hold-to-peek key still works even while
-	// this is off, since it's meant as a quick "check anyway" override.
-	public boolean displayEnabled = true;
-
-	// --- World overlay ---
-
 	public enum PassiveDisplayMode {
 		// Never show floating health text on its own (the peek key still works).
 		OFF,
@@ -28,20 +20,45 @@ public class SmartHealthIndicatorConfig implements ConfigData {
 		ALL
 	}
 
-	public PassiveDisplayMode passiveDisplayMode = PassiveDisplayMode.OFF;
-
 	public enum PeekKeyBehavior {
 		// Ignore the configured filter entirely while peeking - show every living entity.
 		SHOW_ALL,
 		// Ignore the configured filter entirely while peeking - show only damaged entities.
 		DAMAGED_ONLY,
-		// Use passiveDisplayMode as configured while peeking (so DAMAGED_ONLY stays
-		// DAMAGED_ONLY instead of being upgraded to ALL); if it's OFF, falls back to ALL
-		// so the peek key always shows something.
+		// Use the active preset's mode while peeking (so a preset's DAMAGED_ONLY stays
+		// DAMAGED_ONLY instead of being upgraded to ALL); if no preset is active, falls
+		// back to ALL so the peek key always shows something.
 		USE_CONFIGURED_MODE
 	}
 
 	public PeekKeyBehavior peekKeyBehavior = PeekKeyBehavior.SHOW_ALL;
+
+	// --- Presets ---
+	// Two independent "filter + range" profiles, each with its own toggle keybind and
+	// master on/off switch - only one can be active at a time (the whole world overlay is
+	// off when neither is). Switching profiles is meant to be a single keypress rather than
+	// digging through the config screen mid-game, e.g. one preset for "only show what's
+	// hurt, close range" and another for "show everything, wider range". Persisted like the
+	// old master toggle was, so the active preset survives a restart. The hold-to-peek key
+	// still works even with no preset active, same as it did with the display off before.
+
+	public enum ActivePreset {
+		NONE,
+		PRESET_1,
+		PRESET_2
+	}
+
+	public ActivePreset activePreset = ActivePreset.NONE;
+
+	public PassiveDisplayMode preset1Mode = PassiveDisplayMode.DAMAGED_ONLY;
+	public float preset1HorizontalRadius = 8.0f;
+	public float preset1VerticalRadius = 8.0f;
+
+	public PassiveDisplayMode preset2Mode = PassiveDisplayMode.ALL;
+	public float preset2HorizontalRadius = 12.0f;
+	public float preset2VerticalRadius = 12.0f;
+
+	// --- World overlay ---
 
 	public boolean showAboveHead = true;
 
@@ -76,10 +93,6 @@ public class SmartHealthIndicatorConfig implements ConfigData {
 	// currently under your crosshair (like Health Indicators' "show through walls"): on,
 	// you can see through them at your current target; off, any block hides it there too.
 	public boolean showThroughTransparentBlocks = true;
-
-	public float horizontalRadius = 16.0f; // blocks, combined X/Z distance from the player
-
-	public float verticalRadius = 8.0f; // blocks, Y distance from the player
 
 	public int healthDecimalPlaces = 1; // 0-2, enforced by the config screen's min/max
 

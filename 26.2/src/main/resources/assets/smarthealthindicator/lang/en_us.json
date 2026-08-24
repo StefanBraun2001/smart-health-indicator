@@ -1,23 +1,40 @@
 {
 	"key.category.smarthealthindicator.main": "Smart Health Indicator",
 	"key.smarthealthindicator.peek": "Peek at all health (hold)",
-	"key.smarthealthindicator.toggle_display": "Toggle display on/off",
+	"key.smarthealthindicator.toggle_preset1": "Toggle Preset 1",
+	"key.smarthealthindicator.toggle_preset2": "Toggle Preset 2",
 
 	"text.autoconfig.smarthealthindicator.title": "Smart Health Indicator",
 
 	"text.autoconfig.smarthealthindicator.category.general": "General",
+	"text.autoconfig.smarthealthindicator.category.presets": "Presets",
 	"text.autoconfig.smarthealthindicator.category.overlay": "Overlay",
 	"text.autoconfig.smarthealthindicator.category.jockeys": "Jockeys",
 	"text.autoconfig.smarthealthindicator.category.filtering": "Filtering",
 
-	"text.autoconfig.smarthealthindicator.option.displayEnabled": "Display enabled",
-	"text.autoconfig.smarthealthindicator.option.displayEnabled.@Tooltip": "Master on/off switch, same as the toggle key. Peek key still works while off.",
-
-	"text.autoconfig.smarthealthindicator.option.passiveDisplayMode": "Passive display mode",
-	"text.autoconfig.smarthealthindicator.option.passiveDisplayMode.@Tooltip": "OFF/DAMAGED_ONLY/ALL for the floating health text.",
-
 	"text.autoconfig.smarthealthindicator.option.peekKeyBehavior": "Peek key behavior",
-	"text.autoconfig.smarthealthindicator.option.peekKeyBehavior.@Tooltip": "What holding the peek key shows, relative to the passive mode above.",
+	"text.autoconfig.smarthealthindicator.option.peekKeyBehavior.@Tooltip": "What holding the peek key shows, relative to the active preset's mode.",
+
+	"text.autoconfig.smarthealthindicator.option.activePreset": "Active preset",
+	"text.autoconfig.smarthealthindicator.option.activePreset.@Tooltip": "Which preset (if any) is currently on, same as the two toggle keys. NONE = overlay off.",
+
+	"text.autoconfig.smarthealthindicator.option.preset1Mode": "Preset 1: mode",
+	"text.autoconfig.smarthealthindicator.option.preset1Mode.@Tooltip": "OFF/DAMAGED_ONLY/ALL for the floating health text while Preset 1 is active.",
+
+	"text.autoconfig.smarthealthindicator.option.preset1HorizontalRadius": "Preset 1: horizontal radius (blocks)",
+	"text.autoconfig.smarthealthindicator.option.preset1HorizontalRadius.@Tooltip": "Combined X/Z distance from you while Preset 1 is active.",
+
+	"text.autoconfig.smarthealthindicator.option.preset1VerticalRadius": "Preset 1: vertical radius (blocks)",
+	"text.autoconfig.smarthealthindicator.option.preset1VerticalRadius.@Tooltip": "Y distance from you while Preset 1 is active.",
+
+	"text.autoconfig.smarthealthindicator.option.preset2Mode": "Preset 2: mode",
+	"text.autoconfig.smarthealthindicator.option.preset2Mode.@Tooltip": "OFF/DAMAGED_ONLY/ALL for the floating health text while Preset 2 is active.",
+
+	"text.autoconfig.smarthealthindicator.option.preset2HorizontalRadius": "Preset 2: horizontal radius (blocks)",
+	"text.autoconfig.smarthealthindicator.option.preset2HorizontalRadius.@Tooltip": "Combined X/Z distance from you while Preset 2 is active.",
+
+	"text.autoconfig.smarthealthindicator.option.preset2VerticalRadius": "Preset 2: vertical radius (blocks)",
+	"text.autoconfig.smarthealthindicator.option.preset2VerticalRadius.@Tooltip": "Y distance from you while Preset 2 is active.",
 
 	"text.autoconfig.smarthealthindicator.option.showAboveHead": "Show above head",
 	"text.autoconfig.smarthealthindicator.option.showAboveHead.@Tooltip": "Draw the health text above the entity's head.",
@@ -30,12 +47,6 @@
 
 	"text.autoconfig.smarthealthindicator.option.showEntityName": "Show entity name",
 	"text.autoconfig.smarthealthindicator.option.showEntityName.@Tooltip": "Draw the entity's name on its own line above the health.",
-
-	"text.autoconfig.smarthealthindicator.option.horizontalRadius": "Horizontal radius (blocks)",
-	"text.autoconfig.smarthealthindicator.option.horizontalRadius.@Tooltip": "Combined X/Z distance from you, checked independently of the vertical radius.",
-
-	"text.autoconfig.smarthealthindicator.option.verticalRadius": "Vertical radius (blocks)",
-	"text.autoconfig.smarthealthindicator.option.verticalRadius.@Tooltip": "Y distance from you, checked independently of the horizontal radius.",
 
 	"text.autoconfig.smarthealthindicator.option.healthDecimalPlaces": "Health decimal places",
 	"text.autoconfig.smarthealthindicator.option.healthDecimalPlaces.@Tooltip": "0-2 decimal places for the health value.",

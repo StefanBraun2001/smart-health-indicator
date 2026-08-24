@@ -48,20 +48,6 @@ public class SmartHealthIndicatorConfigScreen {
 		ConfigCategory general = builder.getOrCreateCategory(category("general"));
 
 		general.addEntry(entryBuilder
-				.startBooleanToggle(option("displayEnabled"), config.displayEnabled)
-				.setDefaultValue(defaults.displayEnabled)
-				.setTooltip(tooltip("displayEnabled"))
-				.setSaveConsumer(v -> config.displayEnabled = v)
-				.build());
-
-		general.addEntry(entryBuilder
-				.startEnumSelector(option("passiveDisplayMode"), SmartHealthIndicatorConfig.PassiveDisplayMode.class, config.passiveDisplayMode)
-				.setDefaultValue(defaults.passiveDisplayMode)
-				.setTooltip(tooltip("passiveDisplayMode"))
-				.setSaveConsumer(v -> config.passiveDisplayMode = v)
-				.build());
-
-		general.addEntry(entryBuilder
 				.startEnumSelector(option("peekKeyBehavior"), SmartHealthIndicatorConfig.PeekKeyBehavior.class, config.peekKeyBehavior)
 				.setDefaultValue(defaults.peekKeyBehavior)
 				.setTooltip(tooltip("peekKeyBehavior"))
@@ -73,6 +59,59 @@ public class SmartHealthIndicatorConfigScreen {
 				.setDefaultValue(defaults.showCrosshairLine)
 				.setTooltip(tooltip("showCrosshairLine"))
 				.setSaveConsumer(v -> config.showCrosshairLine = v)
+				.build());
+
+		// --- Presets tab ---
+
+		ConfigCategory presets = builder.getOrCreateCategory(category("presets"));
+
+		presets.addEntry(entryBuilder
+				.startEnumSelector(option("activePreset"), SmartHealthIndicatorConfig.ActivePreset.class, config.activePreset)
+				.setDefaultValue(defaults.activePreset)
+				.setTooltip(tooltip("activePreset"))
+				.setSaveConsumer(v -> config.activePreset = v)
+				.build());
+
+		presets.addEntry(entryBuilder
+				.startEnumSelector(option("preset1Mode"), SmartHealthIndicatorConfig.PassiveDisplayMode.class, config.preset1Mode)
+				.setDefaultValue(defaults.preset1Mode)
+				.setTooltip(tooltip("preset1Mode"))
+				.setSaveConsumer(v -> config.preset1Mode = v)
+				.build());
+
+		presets.addEntry(entryBuilder
+				.startFloatField(option("preset1HorizontalRadius"), config.preset1HorizontalRadius)
+				.setDefaultValue(defaults.preset1HorizontalRadius)
+				.setTooltip(tooltip("preset1HorizontalRadius"))
+				.setSaveConsumer(v -> config.preset1HorizontalRadius = v)
+				.build());
+
+		presets.addEntry(entryBuilder
+				.startFloatField(option("preset1VerticalRadius"), config.preset1VerticalRadius)
+				.setDefaultValue(defaults.preset1VerticalRadius)
+				.setTooltip(tooltip("preset1VerticalRadius"))
+				.setSaveConsumer(v -> config.preset1VerticalRadius = v)
+				.build());
+
+		presets.addEntry(entryBuilder
+				.startEnumSelector(option("preset2Mode"), SmartHealthIndicatorConfig.PassiveDisplayMode.class, config.preset2Mode)
+				.setDefaultValue(defaults.preset2Mode)
+				.setTooltip(tooltip("preset2Mode"))
+				.setSaveConsumer(v -> config.preset2Mode = v)
+				.build());
+
+		presets.addEntry(entryBuilder
+				.startFloatField(option("preset2HorizontalRadius"), config.preset2HorizontalRadius)
+				.setDefaultValue(defaults.preset2HorizontalRadius)
+				.setTooltip(tooltip("preset2HorizontalRadius"))
+				.setSaveConsumer(v -> config.preset2HorizontalRadius = v)
+				.build());
+
+		presets.addEntry(entryBuilder
+				.startFloatField(option("preset2VerticalRadius"), config.preset2VerticalRadius)
+				.setDefaultValue(defaults.preset2VerticalRadius)
+				.setTooltip(tooltip("preset2VerticalRadius"))
+				.setSaveConsumer(v -> config.preset2VerticalRadius = v)
 				.build());
 
 		// --- Overlay tab ---
@@ -110,20 +149,6 @@ public class SmartHealthIndicatorConfigScreen {
 				.setDefaultValue(defaults.showEntityName)
 				.setTooltip(tooltip("showEntityName"))
 				.setSaveConsumer(v -> config.showEntityName = v)
-				.build());
-
-		overlay.addEntry(entryBuilder
-				.startFloatField(option("horizontalRadius"), config.horizontalRadius)
-				.setDefaultValue(defaults.horizontalRadius)
-				.setTooltip(tooltip("horizontalRadius"))
-				.setSaveConsumer(v -> config.horizontalRadius = v)
-				.build());
-
-		overlay.addEntry(entryBuilder
-				.startFloatField(option("verticalRadius"), config.verticalRadius)
-				.setDefaultValue(defaults.verticalRadius)
-				.setTooltip(tooltip("verticalRadius"))
-				.setSaveConsumer(v -> config.verticalRadius = v)
 				.build());
 
 		overlay.addEntry(entryBuilder
