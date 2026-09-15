@@ -20,6 +20,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3fc;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -438,8 +439,22 @@ public class HealthOverlayHud implements HudElement {
 	private void drawAtWorldPoint(GuiGraphicsExtractor graphics, Font font, Minecraft client,
 			SmartHealthIndicatorConfig config, float health, float maxHealth, String text, String nameText,
 			String prefix, Vec3 worldPoint, float scale, int color) {
-		// Normalised device coordinates: x/y in [-1, 1], z > 1 means the point is behind
-		// the camera (same test vanilla's waypoint tracker uses).
+		// GameRenderer.projectPointToScreen does a plain perspective divide (JOML's
+		// Matrix4f.transformProject) with no separate check for a negative w - for a point
+		// behind the camera, w goes negative and dividing by it flips the sign of x/y/z,
+		// which can land the result right back inside the valid [-1, 1] NDC range. Relying
+		// on the projected z alone to detect "behind camera" is therefore not reliable; a
+		// dot product against the camera's actual forward vector is what vanilla's own
+		// occlusion/culling code uses for this instead.
+		Vector3fc cameraForward = client.gameRenderer.mainCamera().forwardVector();
+		Vec3 toPoint = worldPoint.subtract(client.gameRenderer.mainCamera().position());
+		double forwardDot = toPoint.x * cameraForward.x() + toPoint.y * cameraForward.y() + toPoint.z * cameraForward.z();
+		if (forwardDot <= 0.0) {
+			return;
+		}
+
+		// Normalised device coordinates: x/y in [-1, 1], z > 1 means the point is beyond
+		// the far plane (irrelevant here in practice, kept as a defensive check).
 		Vec3 ndc = client.gameRenderer.projectPointToScreen(worldPoint);
 		if (ndc.z > 1.0) {
 			return;
