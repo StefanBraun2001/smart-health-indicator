@@ -6,10 +6,11 @@ maintained, non-freezing replacement after older health-indicator mods on
 Modrinth either stopped getting updated or started showing stale/wrong
 health on multiplayer servers.
 
-Current build: **A0.1.4** (alpha, in-game tested), **MC 26.2 only**. Grab a
-built jar from the [Releases](../../releases) page, or build from source
-with `./gradlew build` inside `26.2/`. See [docs/GUIDE.md](docs/GUIDE.md) for
-a full walkthrough of every setting.
+Current build: **A0.1.4** (alpha), **MC 26.3 only** - ported from 26.2, not yet
+in-game tested on 26.3. Grab a built jar from the [Releases](../../releases)
+page (older releases there are 26.2 builds, kept for anyone still on that
+version), or build from source with `./gradlew build` inside `26.3/`. See
+[docs/GUIDE.md](docs/GUIDE.md) for a full walkthrough of every setting.
 
 **GitHub-only, not on Modrinth.** A subsequent, silent change to
 Modrinth's rules disqualifies this mod from that platform, so GitHub
@@ -90,11 +91,11 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
 ## Building from source
 
 ```
-cd 26.2
+cd 26.3
 ./gradlew build
 ```
 
-Built jar lands in `26.2/build/libs/`. Needs JDK 25.
+Built jar lands in `26.3/build/libs/`. Needs JDK 25.
 
 ## AI disclosure
 

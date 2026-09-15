@@ -31,7 +31,7 @@ import java.util.Map;
 /**
  * Draws everything in the 2D HUD pass: nearby entities' health is projected from world
  * space to screen space with {@code GameRenderer.projectPointToScreen}, so no part of
- * 26.2's deferred entity-text submission pipeline is involved.
+ * the engine's deferred entity-text submission pipeline is involved.
  */
 public class HealthOverlayHud implements HudElement {
 

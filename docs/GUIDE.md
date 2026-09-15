@@ -1,6 +1,6 @@
 # Smart Health Indicator - Detailed Guide
 
-Client-side Fabric mod for MC 26.2. Shows entity health as floating text
+Client-side Fabric mod for MC 26.3. Shows entity health as floating text
 above/below nearby entities and as a line under your crosshair - built as a
 maintained, non-freezing replacement after older health-indicator mods on
 Modrinth either stopped getting updated or started showing stale/wrong
@@ -8,7 +8,7 @@ health on multiplayer servers.
 
 ## Installation
 
-1. Install Fabric Loader for MC 26.2.
+1. Install Fabric Loader for MC 26.3.
 2. Install **Fabric API**.
 3. Install **Cloth Config API** (required - the config screen depends on it).
 4. Optionally install **Mod Menu** for an in-game config entry point;

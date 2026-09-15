@@ -13,7 +13,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class SmartHealthIndicatorClient implements ClientModInitializer {
 	public static final String MOD_ID = "smarthealthindicator";
@@ -31,22 +30,22 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 
 		peekKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.smarthealthindicator.peek",
-				InputConstants.Type.KEYSYM,
-				GLFW.GLFW_KEY_H,
+				InputConstants.Type.KEYBOARD,
+				InputConstants.KEY_H,
 				category
 		));
 
 		preset1Key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.smarthealthindicator.toggle_preset1",
-				InputConstants.Type.KEYSYM,
-				GLFW.GLFW_KEY_G,
+				InputConstants.Type.KEYBOARD,
+				InputConstants.KEY_G,
 				category
 		));
 
 		preset2Key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.smarthealthindicator.toggle_preset2",
-				InputConstants.Type.KEYSYM,
-				GLFW.GLFW_KEY_B,
+				InputConstants.Type.KEYBOARD,
+				InputConstants.KEY_B,
 				category
 		));
 
