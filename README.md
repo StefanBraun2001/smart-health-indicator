@@ -6,10 +6,10 @@ maintained, non-freezing replacement after older health-indicator mods on
 Modrinth either stopped getting updated or started showing stale/wrong
 health on multiplayer servers.
 
-Current build: **A0.1.4** (alpha), **MC 26.3 only** - ported from 26.2, not yet
-in-game tested on 26.3. Grab a built jar from the [Releases](../../releases)
-page (older releases there are 26.2 builds, kept for anyone still on that
-version), or build from source with `./gradlew build` inside `26.3/`. See
+Current build: **A0.1.4** (alpha), **MC 26.4 only** - not yet in-game tested on
+26.4. Older MC 26.3 and 26.2 builds stay published on the
+[Releases](../../releases) page for anyone still on that version, but are no
+longer developed. Build from source with `./gradlew build` inside `26.4/`. See
 [docs/GUIDE.md](docs/GUIDE.md) for a full walkthrough of every setting.
 
 **GitHub-only, not on Modrinth.** A subsequent, silent change to
@@ -18,8 +18,10 @@ Releases is the only distribution channel going forward.
 
 ## Install
 
-Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
-(required) and, optionally, **Mod Menu**.
+Needs Fabric Loader + **Fabric API**. Optionally install **Cloth Config API** (for the in-game settings screen) and **Mod Menu**. Without Cloth Config the mod runs normally; change settings with the
+standalone [config editor](tools/config-editor.html) (one HTML file, works in
+any browser on any OS - open it, load `config/smarthealthindicator.json`, edit,
+save) or edit the JSON by hand.
 
 ## Features
 
@@ -91,11 +93,11 @@ Needs Fabric Loader + **Fabric API**. Also install **Cloth Config API**
 ## Building from source
 
 ```
-cd 26.3
+cd 26.4
 ./gradlew build
 ```
 
-Built jar lands in `26.3/build/libs/`. Needs JDK 25.
+Built jar lands in `26.4/build/libs/`. Needs JDK 25.
 
 ## AI disclosure
 

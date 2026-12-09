@@ -2,8 +2,7 @@ package eu.stefanbraun612.smarthealthindicator.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import eu.stefanbraun612.smarthealthindicator.client.config.SmartHealthIndicatorConfig;
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.serializer.GsonConfigSerializer;
+import eu.stefanbraun612.smarthealthindicator.client.config.ConfigStore;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -23,7 +22,7 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		AutoConfig.register(SmartHealthIndicatorConfig.class, GsonConfigSerializer::new);
+		ConfigStore.load();
 
 		KeyMapping.Category category = KeyMapping.Category.register(
 				Identifier.fromNamespaceAndPath(MOD_ID, "main"));
@@ -76,7 +75,7 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 	private static void handlePresetToggle(SmartHealthIndicatorConfig.ActivePreset requested, Minecraft client) {
 		SmartHealthIndicatorConfig config = config();
 		config.activePreset = config.activePreset == requested ? SmartHealthIndicatorConfig.ActivePreset.NONE : requested;
-		AutoConfig.getConfigHolder(SmartHealthIndicatorConfig.class).save();
+		ConfigStore.save();
 		if (client.player == null) {
 			return;
 		}
@@ -94,6 +93,6 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 	}
 
 	public static SmartHealthIndicatorConfig config() {
-		return AutoConfig.getConfigHolder(SmartHealthIndicatorConfig.class).getConfig();
+		return ConfigStore.get();
 	}
 }

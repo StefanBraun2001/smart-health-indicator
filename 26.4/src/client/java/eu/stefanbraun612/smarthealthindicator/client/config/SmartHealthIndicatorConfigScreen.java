@@ -1,7 +1,5 @@
 package eu.stefanbraun612.smarthealthindicator.client.config;
 
-import me.shedaniel.autoconfig.AutoConfig;
-import me.shedaniel.autoconfig.ConfigHolder;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
@@ -33,14 +31,13 @@ public class SmartHealthIndicatorConfigScreen {
 	}
 
 	public static Screen build(Screen parent) {
-		ConfigHolder<SmartHealthIndicatorConfig> holder = AutoConfig.getConfigHolder(SmartHealthIndicatorConfig.class);
-		SmartHealthIndicatorConfig config = holder.getConfig();
+		SmartHealthIndicatorConfig config = ConfigStore.get();
 		SmartHealthIndicatorConfig defaults = new SmartHealthIndicatorConfig();
 
 		ConfigBuilder builder = ConfigBuilder.create()
 				.setParentScreen(parent)
 				.setTitle(Component.translatable(PREFIX + "title"))
-				.setSavingRunnable(holder::save);
+				.setSavingRunnable(ConfigStore::save);
 		ConfigEntryBuilder entryBuilder = builder.entryBuilder();
 
 		// --- General tab ---

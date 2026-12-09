@@ -2,13 +2,12 @@ package eu.stefanbraun612.smarthealthindicator.client;
 
 import eu.stefanbraun612.smarthealthindicator.client.config.SmartHealthIndicatorConfig;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -87,7 +86,7 @@ public class HealthOverlayHud implements HudElement {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Minecraft client = Minecraft.getInstance();
 		LocalPlayer player = client.player;
 		ClientLevel level = client.level;
@@ -97,7 +96,7 @@ public class HealthOverlayHud implements HudElement {
 
 		SmartHealthIndicatorConfig config = SmartHealthIndicatorClient.config();
 		Font font = client.font;
-		float partialTick = deltaTracker.getGameTimeDeltaPartialTick(false);
+		float partialTick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		boolean presetActive = config.activePreset != SmartHealthIndicatorConfig.ActivePreset.NONE;
 
 		// With no preset active, the world overlay is fully off except while actively
@@ -529,7 +528,7 @@ public class HealthOverlayHud implements HudElement {
 			} else {
 				sprite = HEART_CONTAINER_SPRITE;
 			}
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, HEART_SIZE, HEART_SIZE, color);
+			graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, HEART_SIZE, HEART_SIZE, color);
 		}
 
 		// Hearts can't show the fractional health a mob might actually be resting on (e.g.

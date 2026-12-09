@@ -1,13 +1,9 @@
 package eu.stefanbraun612.smarthealthindicator.client.config;
 
-import me.shedaniel.autoconfig.ConfigData;
-import me.shedaniel.autoconfig.annotation.Config;
-
 import java.util.ArrayList;
 import java.util.List;
 
-@Config(name = "smarthealthindicator")
-public class SmartHealthIndicatorConfig implements ConfigData {
+public class SmartHealthIndicatorConfig {
 
 	// --- General ---
 
