@@ -8,17 +8,19 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.ClipContext;
-import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 import org.joml.Vector3fc;
 
 import java.util.ArrayList;
@@ -44,9 +46,6 @@ public class HealthOverlayHud implements HudElement {
 	// point inside the solid ground block below, which the occlusion raycast then sees
 	// as blocked and never draws.
 	private static final double FEET_ANCHOR_OFFSET = 0.1;
-	// Bounds how many transparent blocks (glass panes stacked in a row, etc.) a single
-	// line-of-sight check will hop through before giving up and treating it as blocked.
-	private static final int MAX_TRANSPARENT_HOPS = 8;
 	// Safety valve against unbounded growth on long sessions (mob farms etc.) - the cache
 	// is a pure perf optimisation, never a correctness dependency, so simply dropping it
 	// once it gets large is fine; it just refills live on the next few frames.
@@ -136,7 +135,10 @@ public class HealthOverlayHud implements HudElement {
 			if (!(entity instanceof LivingEntity living) || !living.isAlive()) {
 				continue;
 			}
-			if (!isCategoryAllowed(living, player, config)) {
+			// A jockey stack is filtered per member in renderJockeyStack instead, so a
+			// filtered (e.g. invisible) mount doesn't take its visible rider with it.
+			boolean jockey = config.jockeyCombinedIndicator && isJockeyMember(living);
+			if (!jockey && !isCategoryAllowed(living, player, config)) {
 				continue;
 			}
 
@@ -148,7 +150,7 @@ public class HealthOverlayHud implements HudElement {
 				continue;
 			}
 
-			if (config.jockeyCombinedIndicator && isJockeyMember(living)) {
+			if (jockey) {
 				if (isJockeyRider(living)) {
 					continue; // handled once below, when we reach the bottom of the stack
 				}
@@ -372,8 +374,12 @@ public class HealthOverlayHud implements HudElement {
 		};
 	}
 
-	/** Category (hostile/passive/players/self) and per-type/per-name blacklist checks. */
+	/** Invisibility, category (hostile/passive/players/self) and per-type/per-name blacklist checks. */
 	private boolean isCategoryAllowed(LivingEntity living, LocalPlayer player, SmartHealthIndicatorConfig config) {
+		// isInvisibleTo, not isInvisible: spectators and teammates who can see them still get it.
+		if (config.hideInvisibleMobs && living.isInvisibleTo(player)) {
+			return false;
+		}
 		if (living == player) {
 			return config.showSelf;
 		}
@@ -406,31 +412,30 @@ public class HealthOverlayHud implements HudElement {
 	}
 
 	/**
-	 * Walks the sightline from the player's eyes to a world point, hopping past blocks
-	 * that don't fully occlude (glass, leaves, ...) when {@code allowThroughTransparent}
-	 * is set, but always stopping at a genuinely opaque block regardless of that flag.
+	 * Walks the sightline from the player's eyes to a world point, checking each block on
+	 * the way once. Opaque blocks always block it. Non-occluding blocks (leaves, ...) are
+	 * looked past when {@code allowThroughTransparent} is set. Glass and panes have no
+	 * visual shape, so they are only in the way when {@code hideBehindGlass} is set.
 	 */
 	private boolean hasLineOfSight(ClientLevel level, LocalPlayer player, Vec3 from, Vec3 to,
 			boolean allowThroughTransparent) {
-		Vec3 direction = to.subtract(from);
-		if (direction.lengthSqr() < 1.0e-4) {
-			return true;
-		}
-		Vec3 nudge = direction.normalize().scale(0.05);
+		boolean hideBehindGlass = SmartHealthIndicatorClient.config().hideBehindGlass;
+		CollisionContext collision = CollisionContext.of(player);
+		return BlockGetter.traverseBlocks(from, to, level, (world, pos) -> {
+			BlockState state = world.getBlockState(pos);
+			if (hideBehindGlass && isGlass(state)) {
+				return state.getShape(world, pos, collision).clip(from, to, pos) == null ? null : Boolean.FALSE;
+			}
+			if (state.getVisualShape(world, pos, collision).clip(from, to, pos) == null) {
+				return null; // nothing hit here, keep walking
+			}
+			return allowThroughTransparent && !state.canOcclude() ? null : Boolean.FALSE;
+		}, world -> Boolean.TRUE);
+	}
 
-		Vec3 rayFrom = from;
-		for (int hop = 0; hop < MAX_TRANSPARENT_HOPS; hop++) {
-			BlockHitResult hit = level.clip(new ClipContext(
-					rayFrom, to, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, player));
-			if (hit.getType() == HitResult.Type.MISS) {
-				return true;
-			}
-			if (!allowThroughTransparent || level.getBlockState(hit.getBlockPos()).canOcclude()) {
-				return false;
-			}
-			rayFrom = hit.getLocation().add(nudge);
-		}
-		return false;
+	// Glass blocks and panes, stained and tinted included. Matched by ID so modded glass counts too.
+	private static boolean isGlass(BlockState state) {
+		return BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("glass");
 	}
 
 	private static final int PREFIX_GAP = 2;

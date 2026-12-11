@@ -187,6 +187,13 @@ public class SmartHealthIndicatorConfigScreen {
 				.setSaveConsumer(v -> config.showThroughTransparentBlocks = v)
 				.build());
 
+		overlay.addEntry(entryBuilder
+				.startBooleanToggle(option("hideBehindGlass"), config.hideBehindGlass)
+				.setDefaultValue(defaults.hideBehindGlass)
+				.setTooltip(tooltip("hideBehindGlass"))
+				.setSaveConsumer(v -> config.hideBehindGlass = v)
+				.build());
+
 		BooleanListEntry cacheHealthText = entryBuilder
 				.startBooleanToggle(option("cacheHealthText"), config.cacheHealthText)
 				.setDefaultValue(defaults.cacheHealthText)
@@ -255,6 +262,13 @@ public class SmartHealthIndicatorConfigScreen {
 				.setDefaultValue(defaults.showSelf)
 				.setTooltip(tooltip("showSelf"))
 				.setSaveConsumer(v -> config.showSelf = v)
+				.build());
+
+		filtering.addEntry(entryBuilder
+				.startBooleanToggle(option("hideInvisibleMobs"), config.hideInvisibleMobs)
+				.setDefaultValue(defaults.hideInvisibleMobs)
+				.setTooltip(tooltip("hideInvisibleMobs"))
+				.setSaveConsumer(v -> config.hideInvisibleMobs = v)
 				.build());
 
 		filtering.addEntry(entryBuilder

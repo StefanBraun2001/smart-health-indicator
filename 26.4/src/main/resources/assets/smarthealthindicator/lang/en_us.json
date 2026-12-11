@@ -67,7 +67,10 @@
 	"text.autoconfig.smarthealthindicator.option.jockeyShowPositionPrefix.@Tooltip": "Prefix the jockey line with B/M1/M2/T for which member is shown.",
 
 	"text.autoconfig.smarthealthindicator.option.showThroughTransparentBlocks": "Show through transparent blocks",
-	"text.autoconfig.smarthealthindicator.option.showThroughTransparentBlocks.@Tooltip": "Glass/leaves/water don't hide your crosshair target's indicator.",
+	"text.autoconfig.smarthealthindicator.option.showThroughTransparentBlocks.@Tooltip": "Leaves and similar see-through blocks don't hide your crosshair target's indicator.",
+
+	"text.autoconfig.smarthealthindicator.option.hideBehindGlass": "Hide mobs behind glass",
+	"text.autoconfig.smarthealthindicator.option.hideBehindGlass.@Tooltip": "Glass blocks and panes hide the indicator like a wall.",
 
 	"text.autoconfig.smarthealthindicator.option.cacheHealthText": "Cache health text",
 	"text.autoconfig.smarthealthindicator.option.cacheHealthText.@Tooltip": "Reuse formatted text briefly instead of recomputing every frame.",
@@ -86,6 +89,9 @@
 
 	"text.autoconfig.smarthealthindicator.option.showSelf": "Show self",
 	"text.autoconfig.smarthealthindicator.option.showSelf.@Tooltip": "Also show an indicator for your own client player.",
+
+	"text.autoconfig.smarthealthindicator.option.hideInvisibleMobs": "Hide invisible mobs",
+	"text.autoconfig.smarthealthindicator.option.hideInvisibleMobs.@Tooltip": "No indicator for invisible mobs or players.",
 
 	"text.autoconfig.smarthealthindicator.option.entityTypeListMode": "Entity type list mode",
 	"text.autoconfig.smarthealthindicator.option.entityTypeListMode.@Tooltip": "BLACKLIST or WHITELIST for the entity type list below.",

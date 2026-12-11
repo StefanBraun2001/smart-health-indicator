@@ -124,8 +124,12 @@ general technique for summoning a jockey stack of arbitrary depth):
 The overlay always respects real block occlusion: opaque blocks (stone,
 dirt, doors, ...) hide it for every entity, no exceptions, no toggle.
 
+**Hide mobs behind glass** (default: off): off, glass blocks and panes never
+hide an indicator. On, they hide it like a wall would, for every entity,
+your crosshair target included. Water never hides it.
+
 **Show through transparent blocks** (default: on) only controls the
-borderline case of non-occluding blocks (glass, leaves, water, ...), and
+borderline case of other non-occluding blocks (leaves, ...), and
 only for whatever entity is currently under your crosshair - modeled after
 Health Indicators' (github.com/AdyTech99/HealthIndicators) "show through
 walls" scope. On: you can see through such blocks at your current target.
@@ -170,6 +174,9 @@ anything filtered out here never gets an indicator either way.
 - **Show other players** (default: on): other players, not yourself.
 - **Show self** (default: off): also shows an indicator for your own
   client player - useful e.g. in third-person view.
+- **Hide invisible mobs** (default: on): no indicator for anything that is
+  invisible to you, players included. Spectators, and teammates who can
+  see each other, still get it.
 
 **Entity type list mode** / **Entity type list**: `BLACKLIST` (default)
 shows everything except the listed registry IDs (e.g. `minecraft:zombie`,
@@ -212,8 +219,8 @@ screen at once.
   not peeking.
 - **An entity shows through a wall I didn't expect.** Check **Show through
   transparent blocks** - it only ever applies to your current crosshair
-  target, and only for non-opaque blocks like glass; opaque blocks always
-  block it for everyone.
+  target, and only for non-opaque blocks like leaves; opaque blocks always
+  block it for everyone. For glass, use **Hide mobs behind glass**.
 - **A jockey stack's health looks like it's flickering between values.**
   That's the combined jockey indicator cycling through stack members every
   2 seconds by design - turn off **Combined jockey indicator** to instead

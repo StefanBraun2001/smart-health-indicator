@@ -90,6 +90,10 @@ public class SmartHealthIndicatorConfig {
 	// you can see through them at your current target; off, any block hides it there too.
 	public boolean showThroughTransparentBlocks = true;
 
+	// Off by default. On: glass blocks and panes hide the indicator like a wall would, for
+	// every entity, crosshair target included.
+	public boolean hideBehindGlass = false;
+
 	public int healthDecimalPlaces = 1; // 0-2, enforced by the config screen's min/max
 
 	// Hearts can't show fractional health, so a mob resting on a partial point (e.g. 19.7)
@@ -124,6 +128,9 @@ public class SmartHealthIndicatorConfig {
 	public boolean showPlayers = true; // other players, not yourself
 
 	public boolean showSelf = false; // your own client player, e.g. when viewed in third person
+
+	// No indicator for anything you can't see because it is invisible, players included.
+	public boolean hideInvisibleMobs = true;
 
 	public enum ListMode {
 		// Show everything except what's in the list below.

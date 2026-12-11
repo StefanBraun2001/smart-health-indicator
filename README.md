@@ -6,8 +6,8 @@ maintained, non-freezing replacement after older health-indicator mods on
 Modrinth either stopped getting updated or started showing stale/wrong
 health on multiplayer servers.
 
-Current build: **A0.1.4** (alpha), **MC 26.4 only** - not yet in-game tested on
-26.4. Older MC 26.3 and 26.2 builds stay published on the
+Current build: **A0.1.5** (alpha), **MC 26.4 only**.
+Older MC 26.3 and 26.2 builds stay published on the
 [Releases](../../releases) page for anyone still on that version, but are no
 longer developed. Build from source with `./gradlew build` inside `26.4/`. See
 [docs/GUIDE.md](docs/GUIDE.md) for a full walkthrough of every setting.
@@ -61,10 +61,11 @@ save) or edit the JSON by hand.
     member is currently shown: `B`/`T` for a 2-member stack, or
     `B`/`M1`/`M2`/.../`T` for 3 or more.
   - Real occlusion: opaque blocks (stone, dirt, doors, ...) always hide it
-    for every entity, no exceptions. Non-occluding blocks (glass, leaves,
-    water, ...) can optionally still show through, but only for whatever
-    entity is currently under your crosshair - a targeted peek, not a
-    radius-wide x-ray.
+    for every entity, no exceptions. Non-occluding blocks (leaves, ...) can
+    optionally still show through, but only for whatever entity is currently
+    under your crosshair - a targeted peek, not a radius-wide x-ray. Glass
+    and panes don't hide it unless **Hide mobs behind glass** is turned on
+    (default: off).
 - **Hold-to-peek key** (default **H**): while held, temporarily shows
   every entity in range regardless of the active preset. Configurable
   behavior: force "show all", force "damaged only", or just respect the
@@ -76,8 +77,9 @@ save) or edit the JSON by hand.
 - **Entity filtering**: hostile/passive/players/self category toggles
   (using vanilla's own mob-category classification, not a hardcoded mob
   list), plus per-entity-type and per-player-name lists that can be used
-  as either a blacklist or a whitelist. Applies to both the world overlay
-  and the crosshair line.
+  as either a blacklist or a whitelist. Invisible mobs and players are
+  hidden by default. Applies to both the world overlay and the crosshair
+  line.
 - **Text scale** option to shrink (or grow) all of the above.
 - **Optional health-text caching**: off by default (recomputing every
   frame is already cheap). When enabled, reuses formatted text for a
