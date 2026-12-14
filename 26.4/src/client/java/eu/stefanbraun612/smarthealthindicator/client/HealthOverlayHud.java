@@ -94,6 +94,11 @@ public class HealthOverlayHud implements HudElement {
 		}
 
 		SmartHealthIndicatorConfig config = SmartHealthIndicatorClient.config();
+		// Also reached with the HUD hidden: from HudMixin, or through the subtitle layer
+		// while an in-game screen is open.
+		if (client.gui.hud.isHidden() && !config.showWhenHudHidden) {
+			return;
+		}
 		Font font = client.font;
 		float partialTick = client.getDeltaTracker().getGameTimeDeltaPartialTick(false);
 		boolean presetActive = config.activePreset != SmartHealthIndicatorConfig.ActivePreset.NONE;

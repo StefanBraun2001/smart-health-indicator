@@ -6,7 +6,7 @@ maintained, non-freezing replacement after older health-indicator mods on
 Modrinth either stopped getting updated or started showing stale/wrong
 health on multiplayer servers.
 
-Current build: **A0.1.5** (alpha), **MC 26.4 only**.
+Current build: **A0.1.6** (alpha), **MC 26.4 only**.
 Older MC 26.3 and 26.2 builds stay published on the
 [Releases](../../releases) page for anyone still on that version, but are no
 longer developed. Build from source with `./gradlew build` inside `26.4/`. See
@@ -81,6 +81,8 @@ save) or edit the JSON by hand.
   hidden by default. Applies to both the world overlay and the crosshair
   line.
 - **Text scale** option to shrink (or grow) all of the above.
+- **F1**: hides the indicators with the rest of the HUD, unless **Show when
+  HUD is hidden** is turned on (default: off).
 - **Optional health-text caching**: off by default (recomputing every
   frame is already cheap). When enabled, reuses formatted text for a
   configurable duration (0-1000ms) - expires by wall-clock time, not game

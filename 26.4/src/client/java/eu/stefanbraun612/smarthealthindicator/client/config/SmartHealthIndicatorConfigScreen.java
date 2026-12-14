@@ -194,6 +194,13 @@ public class SmartHealthIndicatorConfigScreen {
 				.setSaveConsumer(v -> config.hideBehindGlass = v)
 				.build());
 
+		overlay.addEntry(entryBuilder
+				.startBooleanToggle(option("showWhenHudHidden"), config.showWhenHudHidden)
+				.setDefaultValue(defaults.showWhenHudHidden)
+				.setTooltip(tooltip("showWhenHudHidden"))
+				.setSaveConsumer(v -> config.showWhenHudHidden = v)
+				.build());
+
 		BooleanListEntry cacheHealthText = entryBuilder
 				.startBooleanToggle(option("cacheHealthText"), config.cacheHealthText)
 				.setDefaultValue(defaults.cacheHealthText)

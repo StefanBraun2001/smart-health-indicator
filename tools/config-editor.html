@@ -106,6 +106,8 @@ const FIELDS = [
 	  label: "Show through transparent blocks", tip: "Leaves and similar see-through blocks don't hide your crosshair target's indicator." },
 	{ k: "hideBehindGlass", tab: "Overlay", type: "bool", def: false,
 	  label: "Hide mobs behind glass", tip: "Glass blocks and panes hide the indicator like a wall." },
+	{ k: "showWhenHudHidden", tab: "Overlay", type: "bool", def: false,
+	  label: "Show when HUD is hidden (F1)", tip: "Keep the overlay and crosshair line visible after pressing F1." },
 	{ k: "cacheHealthText", tab: "Overlay", type: "bool", def: false,
 	  label: "Cache health text", tip: "Reuse formatted text briefly instead of recomputing every frame." },
 	{ k: "cacheDurationMs", tab: "Overlay", type: "int", min: 0, max: 1000, def: 200, showIf: c => c.cacheHealthText,

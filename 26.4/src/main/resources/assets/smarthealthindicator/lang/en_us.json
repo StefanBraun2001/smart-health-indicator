@@ -72,6 +72,9 @@
 	"text.autoconfig.smarthealthindicator.option.hideBehindGlass": "Hide mobs behind glass",
 	"text.autoconfig.smarthealthindicator.option.hideBehindGlass.@Tooltip": "Glass blocks and panes hide the indicator like a wall.",
 
+	"text.autoconfig.smarthealthindicator.option.showWhenHudHidden": "Show when HUD is hidden (F1)",
+	"text.autoconfig.smarthealthindicator.option.showWhenHudHidden.@Tooltip": "Keep the overlay and crosshair line visible after pressing F1.",
+
 	"text.autoconfig.smarthealthindicator.option.cacheHealthText": "Cache health text",
 	"text.autoconfig.smarthealthindicator.option.cacheHealthText.@Tooltip": "Reuse formatted text briefly instead of recomputing every frame.",
 

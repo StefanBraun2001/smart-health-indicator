@@ -94,6 +94,10 @@ public class SmartHealthIndicatorConfig {
 	// every entity, crosshair target included.
 	public boolean hideBehindGlass = false;
 
+	// Off by default. On: the overlay and crosshair line stay visible while the HUD is
+	// hidden with F1.
+	public boolean showWhenHudHidden = false;
+
 	public int healthDecimalPlaces = 1; // 0-2, enforced by the config screen's min/max
 
 	// Hearts can't show fractional health, so a mob resting on a partial point (e.g. 19.7)

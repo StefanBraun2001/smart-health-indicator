@@ -138,6 +138,11 @@ a targeted peek at one entity, never a radius-wide x-ray - every other
 entity in range still obeys full opaque-only occlusion regardless of this
 setting.
 
+## Hidden HUD (F1)
+
+**Show when HUD is hidden (F1)** (default: off): off, F1 hides the overlay and
+the crosshair line along with the rest of the HUD. On, both stay visible.
+
 ## Hold-to-peek key
 
 Default **H**. While held, temporarily overrides the active preset's

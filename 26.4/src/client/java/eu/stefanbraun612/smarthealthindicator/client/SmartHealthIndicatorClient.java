@@ -19,6 +19,7 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 	private static KeyMapping peekKey;
 	private static KeyMapping preset1Key;
 	private static KeyMapping preset2Key;
+	private static final HealthOverlayHud overlay = new HealthOverlayHud();
 
 	@Override
 	public void onInitializeClient() {
@@ -48,7 +49,6 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 				category
 		));
 
-		HealthOverlayHud overlay = new HealthOverlayHud();
 		HudElementRegistry.addLast(
 				Identifier.fromNamespaceAndPath(MOD_ID, "health_overlay"),
 				overlay);
@@ -90,6 +90,11 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 	/** True while the hold-to-peek key is held, forcing the effective display mode to ALL. */
 	public static boolean isPeeking() {
 		return peekKey != null && peekKey.isDown();
+	}
+
+	/** The HUD element, for HudMixin to draw while the HUD is hidden. */
+	public static HealthOverlayHud overlay() {
+		return overlay;
 	}
 
 	public static SmartHealthIndicatorConfig config() {
