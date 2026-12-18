@@ -73,6 +73,7 @@ public final class ConfigStore {
 		if (c.activePreset == null) c.activePreset = d.activePreset;
 		if (c.preset1Mode == null) c.preset1Mode = d.preset1Mode;
 		if (c.preset2Mode == null) c.preset2Mode = d.preset2Mode;
+		if (c.preset3Mode == null) c.preset3Mode = d.preset3Mode;
 		if (c.entityTypeListMode == null) c.entityTypeListMode = d.entityTypeListMode;
 		if (c.playerNameListMode == null) c.playerNameListMode = d.playerNameListMode;
 		if (c.entityTypeBlacklist == null) c.entityTypeBlacklist = new ArrayList<>();
@@ -85,5 +86,7 @@ public final class ConfigStore {
 		c.preset1VerticalRadius = Math.max(0.0f, c.preset1VerticalRadius);
 		c.preset2HorizontalRadius = Math.max(0.0f, c.preset2HorizontalRadius);
 		c.preset2VerticalRadius = Math.max(0.0f, c.preset2VerticalRadius);
+		c.preset3HorizontalRadius = Math.max(0.0f, c.preset3HorizontalRadius);
+		c.preset3VerticalRadius = Math.max(0.0f, c.preset3VerticalRadius);
 	}
 }

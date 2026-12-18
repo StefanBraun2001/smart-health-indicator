@@ -71,8 +71,8 @@ const FIELDS = [
 	{ k: "showCrosshairLine", tab: "General", type: "bool", def: true,
 	  label: "Show crosshair line", tip: "Name and health of whatever entity you're aiming at." },
 
-	{ k: "activePreset", tab: "Presets", type: "enum", values: ["NONE", "PRESET_1", "PRESET_2"], def: "NONE",
-	  label: "Active preset", tip: "Which preset (if any) is currently on, same as the two toggle keys. NONE = overlay off." },
+	{ k: "activePreset", tab: "Presets", type: "enum", values: ["NONE", "PRESET_1", "PRESET_2", "PRESET_3"], def: "NONE",
+	  label: "Active preset", tip: "Which preset (if any) is currently on, same as the three toggle keys. NONE = overlay off." },
 	{ k: "preset1Mode", tab: "Presets", type: "enum", values: MODES, def: "DAMAGED_ONLY",
 	  label: "Preset 1: mode", tip: "OFF/DAMAGED_ONLY/ALL for the floating health text while Preset 1 is active." },
 	{ k: "preset1HorizontalRadius", tab: "Presets", type: "float", min: 0, def: 8,
@@ -85,6 +85,12 @@ const FIELDS = [
 	  label: "Preset 2: horizontal radius (blocks)", tip: "Combined X/Z distance from you while Preset 2 is active." },
 	{ k: "preset2VerticalRadius", tab: "Presets", type: "float", min: 0, def: 12,
 	  label: "Preset 2: vertical radius (blocks)", tip: "Y distance from you while Preset 2 is active." },
+	{ k: "preset3Mode", tab: "Presets", type: "enum", values: MODES, def: "ALL",
+	  label: "Preset 3: mode", tip: "OFF/DAMAGED_ONLY/ALL for the floating health text while Preset 3 is active." },
+	{ k: "preset3HorizontalRadius", tab: "Presets", type: "float", min: 0, def: 24,
+	  label: "Preset 3: horizontal radius (blocks)", tip: "Combined X/Z distance from you while Preset 3 is active." },
+	{ k: "preset3VerticalRadius", tab: "Presets", type: "float", min: 0, def: 24,
+	  label: "Preset 3: vertical radius (blocks)", tip: "Y distance from you while Preset 3 is active." },
 
 	{ k: "showAboveHead", tab: "Overlay", type: "bool", def: true,
 	  label: "Show above head", tip: "Draw the health text above the entity's head." },

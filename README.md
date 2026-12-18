@@ -6,7 +6,7 @@ maintained, non-freezing replacement after older health-indicator mods on
 Modrinth either stopped getting updated or started showing stale/wrong
 health on multiplayer servers.
 
-Current build: **A0.1.6** (alpha), **MC 26.4 only**.
+Current build: **0.1.7** (alpha), **MC 26.4 only**.
 Older MC 26.3 and 26.2 builds stay published on the
 [Releases](../../releases) page for anyone still on that version, but are no
 longer developed. Build from source with `./gradlew build` inside `26.4/`. See
@@ -25,14 +25,14 @@ save) or edit the JSON by hand.
 
 ## Features
 
-- **Two presets**, each its own "filter + range" profile with a dedicated
-  toggle key (default **G** for Preset 1, **B** for Preset 2) - only one
+- **Three presets**, each its own "filter + range" profile with a dedicated
+  toggle key (default **G** for Preset 1, **B** for Preset 2, **Up arrow** for Preset 3) - only one
   can be active at a time. Pressing a preset's own key while it's active
   turns the whole world overlay off; pressing the other preset's key
   switches straight over. Shows an "ON"/"OFF"/"Preset N" message above the
   hotbar when pressed, same feedback style as Smart Auto Mine/Attack. The
   active preset is saved and persists across restarts. Defaults: Preset 1 =
-  damaged-only within 8 blocks, Preset 2 = every entity within 12 blocks -
+  damaged-only within 8 blocks, Preset 2 = every entity within 12 blocks, Preset 3 = every entity within 24 blocks -
   both the mode and the horizontal/vertical radius (blocks, float, checked
   independently) are fully configurable per preset. The hold-to-peek key,
   its own behavior setting, and the crosshair line are all unaffected by

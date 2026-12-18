@@ -346,21 +346,26 @@ public class HealthOverlayHud implements HudElement {
 			case NONE -> SmartHealthIndicatorConfig.PassiveDisplayMode.OFF;
 			case PRESET_1 -> config.preset1Mode;
 			case PRESET_2 -> config.preset2Mode;
+			case PRESET_3 -> config.preset3Mode;
 		};
 	}
 
 	// While peeking with no preset active, there's no "active" radius to fall back on -
 	// Preset 1's is used as a reasonable default so peeking still shows something sensible.
 	private static float activeHorizontalRadius(SmartHealthIndicatorConfig config) {
-		return config.activePreset == SmartHealthIndicatorConfig.ActivePreset.PRESET_2
-				? config.preset2HorizontalRadius
-				: config.preset1HorizontalRadius;
+		return switch (config.activePreset) {
+			case PRESET_2 -> config.preset2HorizontalRadius;
+			case PRESET_3 -> config.preset3HorizontalRadius;
+			default -> config.preset1HorizontalRadius;
+		};
 	}
 
 	private static float activeVerticalRadius(SmartHealthIndicatorConfig config) {
-		return config.activePreset == SmartHealthIndicatorConfig.ActivePreset.PRESET_2
-				? config.preset2VerticalRadius
-				: config.preset1VerticalRadius;
+		return switch (config.activePreset) {
+			case PRESET_2 -> config.preset2VerticalRadius;
+			case PRESET_3 -> config.preset3VerticalRadius;
+			default -> config.preset1VerticalRadius;
+		};
 	}
 
 	private SmartHealthIndicatorConfig.PassiveDisplayMode effectiveMode(SmartHealthIndicatorConfig config) {

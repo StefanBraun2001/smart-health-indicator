@@ -30,9 +30,9 @@ public class SmartHealthIndicatorConfig {
 	public PeekKeyBehavior peekKeyBehavior = PeekKeyBehavior.SHOW_ALL;
 
 	// --- Presets ---
-	// Two independent "filter + range" profiles, each with its own toggle keybind and
+	// Three independent "filter + range" profiles, each with its own toggle keybind and
 	// master on/off switch - only one can be active at a time (the whole world overlay is
-	// off when neither is). Switching profiles is meant to be a single keypress rather than
+	// off when none is). Switching profiles is meant to be a single keypress rather than
 	// digging through the config screen mid-game, e.g. one preset for "only show what's
 	// hurt, close range" and another for "show everything, wider range". Persisted like the
 	// old master toggle was, so the active preset survives a restart. The hold-to-peek key
@@ -41,7 +41,8 @@ public class SmartHealthIndicatorConfig {
 	public enum ActivePreset {
 		NONE,
 		PRESET_1,
-		PRESET_2
+		PRESET_2,
+		PRESET_3
 	}
 
 	public ActivePreset activePreset = ActivePreset.NONE;
@@ -53,6 +54,10 @@ public class SmartHealthIndicatorConfig {
 	public PassiveDisplayMode preset2Mode = PassiveDisplayMode.ALL;
 	public float preset2HorizontalRadius = 12.0f;
 	public float preset2VerticalRadius = 12.0f;
+
+	public PassiveDisplayMode preset3Mode = PassiveDisplayMode.ALL;
+	public float preset3HorizontalRadius = 24.0f;
+	public float preset3VerticalRadius = 24.0f;
 
 	// --- World overlay ---
 

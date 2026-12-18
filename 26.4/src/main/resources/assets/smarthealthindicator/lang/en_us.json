@@ -3,6 +3,7 @@
 	"key.smarthealthindicator.peek": "Peek at all health (hold)",
 	"key.smarthealthindicator.toggle_preset1": "Toggle Preset 1",
 	"key.smarthealthindicator.toggle_preset2": "Toggle Preset 2",
+	"key.smarthealthindicator.toggle_preset3": "Toggle Preset 3",
 
 	"text.autoconfig.smarthealthindicator.title": "Smart Health Indicator",
 
@@ -16,7 +17,7 @@
 	"text.autoconfig.smarthealthindicator.option.peekKeyBehavior.@Tooltip": "What holding the peek key shows, relative to the active preset's mode.",
 
 	"text.autoconfig.smarthealthindicator.option.activePreset": "Active preset",
-	"text.autoconfig.smarthealthindicator.option.activePreset.@Tooltip": "Which preset (if any) is currently on, same as the two toggle keys. NONE = overlay off.",
+	"text.autoconfig.smarthealthindicator.option.activePreset.@Tooltip": "Which preset (if any) is currently on, same as the three toggle keys. NONE = overlay off.",
 
 	"text.autoconfig.smarthealthindicator.option.preset1Mode": "Preset 1: mode",
 	"text.autoconfig.smarthealthindicator.option.preset1Mode.@Tooltip": "OFF/DAMAGED_ONLY/ALL for the floating health text while Preset 1 is active.",
@@ -35,6 +36,15 @@
 
 	"text.autoconfig.smarthealthindicator.option.preset2VerticalRadius": "Preset 2: vertical radius (blocks)",
 	"text.autoconfig.smarthealthindicator.option.preset2VerticalRadius.@Tooltip": "Y distance from you while Preset 2 is active.",
+
+	"text.autoconfig.smarthealthindicator.option.preset3Mode": "Preset 3: mode",
+	"text.autoconfig.smarthealthindicator.option.preset3Mode.@Tooltip": "OFF/DAMAGED_ONLY/ALL for the floating health text while Preset 3 is active.",
+
+	"text.autoconfig.smarthealthindicator.option.preset3HorizontalRadius": "Preset 3: horizontal radius (blocks)",
+	"text.autoconfig.smarthealthindicator.option.preset3HorizontalRadius.@Tooltip": "Combined X/Z distance from you while Preset 3 is active.",
+
+	"text.autoconfig.smarthealthindicator.option.preset3VerticalRadius": "Preset 3: vertical radius (blocks)",
+	"text.autoconfig.smarthealthindicator.option.preset3VerticalRadius.@Tooltip": "Y distance from you while Preset 3 is active.",
 
 	"text.autoconfig.smarthealthindicator.option.showAboveHead": "Show above head",
 	"text.autoconfig.smarthealthindicator.option.showAboveHead.@Tooltip": "Draw the health text above the entity's head.",

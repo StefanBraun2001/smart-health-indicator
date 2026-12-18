@@ -19,6 +19,7 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 	private static KeyMapping peekKey;
 	private static KeyMapping preset1Key;
 	private static KeyMapping preset2Key;
+	private static KeyMapping preset3Key;
 	private static final HealthOverlayHud overlay = new HealthOverlayHud();
 
 	@Override
@@ -49,6 +50,13 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 				category
 		));
 
+		preset3Key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+				"key.smarthealthindicator.toggle_preset3",
+				InputConstants.Type.KEYBOARD,
+				InputConstants.KEY_UP,
+				category
+		));
+
 		HudElementRegistry.addLast(
 				Identifier.fromNamespaceAndPath(MOD_ID, "health_overlay"),
 				overlay);
@@ -59,6 +67,9 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 			}
 			while (preset2Key.consumeClick()) {
 				handlePresetToggle(SmartHealthIndicatorConfig.ActivePreset.PRESET_2, client);
+			}
+			while (preset3Key.consumeClick()) {
+				handlePresetToggle(SmartHealthIndicatorConfig.ActivePreset.PRESET_3, client);
 			}
 		});
 
@@ -83,6 +94,7 @@ public class SmartHealthIndicatorClient implements ClientModInitializer {
 			case NONE -> "Smart Health Indicator: OFF";
 			case PRESET_1 -> "Smart Health Indicator: Preset 1";
 			case PRESET_2 -> "Smart Health Indicator: Preset 2";
+			case PRESET_3 -> "Smart Health Indicator: Preset 3";
 		};
 		client.gui.hud.setOverlayMessage(Component.literal(label), false);
 	}

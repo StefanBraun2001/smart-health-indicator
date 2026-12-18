@@ -111,6 +111,27 @@ public class SmartHealthIndicatorConfigScreen {
 				.setSaveConsumer(v -> config.preset2VerticalRadius = v)
 				.build());
 
+		presets.addEntry(entryBuilder
+				.startEnumSelector(option("preset3Mode"), SmartHealthIndicatorConfig.PassiveDisplayMode.class, config.preset3Mode)
+				.setDefaultValue(defaults.preset3Mode)
+				.setTooltip(tooltip("preset3Mode"))
+				.setSaveConsumer(v -> config.preset3Mode = v)
+				.build());
+
+		presets.addEntry(entryBuilder
+				.startFloatField(option("preset3HorizontalRadius"), config.preset3HorizontalRadius)
+				.setDefaultValue(defaults.preset3HorizontalRadius)
+				.setTooltip(tooltip("preset3HorizontalRadius"))
+				.setSaveConsumer(v -> config.preset3HorizontalRadius = v)
+				.build());
+
+		presets.addEntry(entryBuilder
+				.startFloatField(option("preset3VerticalRadius"), config.preset3VerticalRadius)
+				.setDefaultValue(defaults.preset3VerticalRadius)
+				.setTooltip(tooltip("preset3VerticalRadius"))
+				.setSaveConsumer(v -> config.preset3VerticalRadius = v)
+				.build());
+
 		// --- Overlay tab ---
 
 		ConfigCategory overlay = builder.getOrCreateCategory(category("overlay"));

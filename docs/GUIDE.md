@@ -35,27 +35,27 @@ is on). Download it from the repository, open it in any browser, then
 ## Presets - the world overlay's on/off switch and filter
 
 There's no single master toggle any more - instead there are two
-independent presets, **Preset 1** and **Preset 2**, each bundling a
+independent presets, **Preset 1**, **Preset 2** and **Preset 3**, each bundling a
 **mode** (OFF/DAMAGED_ONLY/ALL) and its own **horizontal radius** /
 **vertical radius** (blocks, float, checked independently of each other).
-Only one preset can be active at a time; with neither active, the world
+Only one preset can be active at a time; with none active, the world
 overlay is fully off (the crosshair line and hold-to-peek key are both
 unaffected by this - see their own sections below).
 
-Two dedicated keys switch between them: **G** (default) toggles Preset 1,
-**B** (default) toggles Preset 2. Pressing a preset's own key while it's
+Three dedicated keys switch between them: **G** (default) toggles Preset 1,
+**B** (default) toggles Preset 2, **Up arrow** (default) toggles Preset 3. Pressing a preset's own key while it's
 already active turns the overlay off entirely; pressing the *other*
 preset's key switches straight over - the same convention Smart Auto
-Mine's two mining-mode keys use. Either key shows a "Preset 1"/"Preset
-2"/"OFF" message above the hotbar. The active preset is saved and
+Mine's two mining-mode keys use. Either key shows a "Preset 1"/"Preset 2"/
+"Preset 3"/"OFF" message above the hotbar. The active preset is saved and
 persists across restarts, and can also be set directly via **Active
 preset** in the config screen (General tab has the keys' shared settings;
-Presets tab has the two profiles themselves).
+Presets tab has the three profiles themselves).
 
 Defaults: **Preset 1** = damaged-only within 8 blocks (both radii), meant
 as a quick "what's hurt nearby" check; **Preset 2** = every living entity
-within 12 blocks (both radii), a wider always-show view. Both the mode and
-either radius on either preset are fully editable in the config screen.
+within 12 blocks (both radii), a wider always-show view; **Preset 3** = every living entity within 24 blocks (both radii), a long-range scan. Both the mode and
+either radius on any preset are fully editable in the config screen.
 
 **Show above head** / **Show at feet** (independent toggles, above head is
 on by default) pick where the text is drawn relative to the entity. With
